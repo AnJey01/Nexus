@@ -1,0 +1,21 @@
+name: Build Nexus
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Extract Nexus
+        run: unzip -o Nexus-0.1.0-alpha-source.zip
+      - name: Build mod
+        working-directory: Nexus-alpha
+        run: bash gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexus-JAR
+          path: Nexus-alpha/build/libs/*.jar
+          if-no-files-found: error
